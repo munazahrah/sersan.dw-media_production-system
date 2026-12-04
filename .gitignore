@@ -1,0 +1,53 @@
+# Dependencies & Build Output
+/node_modules/
+/dist/
+/dist-ssr/
+*.local
+
+# Folder Backend & Skrip Internal
+/api/
+/config/
+/routes/
+/scripts/
+
+# Environment Variables & Kunci Rahasia
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+
+# Database Dumps & Arsip Backup
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.zip
+*.tar.gz
+
+# Logs & Cache
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+error_log
+.vite/
+.cache/
+
+# Editor & Sistem Operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# File Tambahan Root yang Tidak Perlu di Portofolio
+dist.zip
+metadata.json
+router.php
+.htaccess

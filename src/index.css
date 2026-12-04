@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* SERSAN.DW MEDIA - Bootstrap 5 Polosan */
+:root {
+  --status-order: #0d6efd;        /* Biru */
+  --status-dikerjakan: #dc3545;   /* Merah */
+  --status-revisi: #ffc107;       /* Kuning */
+  --status-selesai: #198754;      /* Hijau */
+  --status-belum-upload: #e9ecef; /* Abu Muda */
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #212529;
+  background-color: #ffffff;
+}
+
+/* Indikator Status Warna Resmi Sersan.DW Media */
+.badge-order {
+  background-color: var(--status-order) !important;
+  color: #ffffff !important;
+}
+
+.badge-dikerjakan {
+  background-color: var(--status-dikerjakan) !important;
+  color: #ffffff !important;
+}
+
+.badge-revisi {
+  background-color: var(--status-revisi) !important;
+  color: #212529 !important;
+}
+
+.badge-selesai {
+  background-color: var(--status-selesai) !important;
+  color: #ffffff !important;
+}
+
+.badge-belum-upload {
+  background-color: var(--status-belum-upload) !important;
+  color: #495057 !important;
+  border: 1px solid #ced4da;
+}
+
+/* Kalender Grid Standar Bootstrap */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background-color: #dee2e6;
+  border: 1px solid #dee2e6;
+}
+
+.calendar-cell {
+  background-color: #ffffff;
+  min-height: 110px;
+  padding: 6px;
+  min-width: 0;
+}
+
+.calendar-cell:hover {
+  background-color: #f8f9fa;
+}
+
+.calendar-cell.inactive-month {
+  background-color: #f8f9fa;
+  color: #adb5bd;
+}
+
+.calendar-cell.today-cell {
+  background-color: #e7f1ff;
+  border: 1px solid #0d6efd;
+}
+
+@media (max-width: 767.98px) {
+  .calendar-cell {
+    min-height: 68px;
+    padding: 3px;
+  }
+
+  .calendar-event-pill {
+    font-size: 0.56rem !important;
+    padding: 2px 4px !important;
+    line-height: 1.2 !important;
+    max-width: 100%;
+    display: block !important;
+  }
+}
+
+/* Cetak Laporan Resmi */
+@media print {
+  body {
+    background-color: #ffffff !important;
+  }
+  .no-print, nav, .btn, .modal-backdrop, .nav-pills {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+  .table th, .table td {
+    border: 1px solid #000 !important;
+    padding: 6px 10px !important;
+  }
+}
+
+/* Jadwal Shooting */
+.bg-brown {
+  background-color: #6d4c41 !important;
+  color: #ffffff !important;
+}
+
+.bg-brown-subtle {
+  background-color: #efebe9 !important;
+  color: #4e342e !important;
+}
+
+.text-brown {
+  color: #5d4037 !important;
+}
+
+.border-brown-subtle {
+  border-color: #bcaaa4 !important;
+}
+
+.btn-brown {
+  background-color: #6d4c41 !important;
+  border-color: #6d4c41 !important;
+  color: #ffffff !important;
+}
+
+.btn-brown:hover {
+  background-color: #5d4037 !important;
+  border-color: #5d4037 !important;
+  color: #ffffff !important;
+}
