@@ -1,6 +1,6 @@
 # SERSAN.DW MEDIA — Production Management System
 
-Sistem manajemen produksi kreatif berbasis web yang dirancang untuk mengelola alur kerja agensi media secara terintegrasi—mulai dari pemesanan desain & video oleh klien, penjadwalan *shooting* lintas zona waktu, penugasan tim kreatif, proses *review* & revisi hasil akhir, hingga pelaporan produksi.
+Sistem manajemen produksi kreatif berbasis web yang dirancang untuk mengelola alur kerja agensi media secara terintegrasi. Mulai dari pemesanan desain & video oleh klien, penjadwalan *shooting* lintas zona waktu, penugasan tim kreatif, proses *review* & revisi hasil akhir, hingga pelaporan produksi.
 
 > **Catatan Portofolio:** Repositori ini menampilkan kode sumber **Frontend (React + TypeScript)** sebagai bagian dari portofolio pengembangan perangkat lunak. Untuk menjaga keamanan infrastruktur dan kerahasiaan data perusahaan maupun klien, kode sumber **Backend (PHP Native, skema database MySQL, serta konfigurasi `.env`)** disimpan secara privat.
 
