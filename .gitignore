@@ -51,3 +51,6 @@ dist.zip
 metadata.json
 router.php
 .htaccess
+
+# Aset Lokal yang Tidak Dipublikasikan
+src/asset/logotab.png
