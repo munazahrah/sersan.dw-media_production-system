@@ -1,75 +1,87 @@
+## Developer & Copyright Ownership
+
+- **Author & Developer:** Siti Munawaroh Yusminnu Zahrah (`@munazahrah`)
+- **Role:** Full-Stack Web & Mobile Developer
+- **GitHub:** [github.com/munazahrah](https://github.com/munazahrah)
+
+---
+
 # SERSAN.DW MEDIA — Production Management System
 
-Sistem manajemen produksi kreatif berbasis web yang dirancang untuk mengelola alur kerja agensi media secara terintegrasi. Mulai dari pemesanan desain & video oleh klien, penjadwalan *shooting* lintas zona waktu, penugasan tim kreatif, proses *review* & revisi hasil akhir, hingga pelaporan produksi.
+A web-based creative production management system designed to manage media agency workflows in an integrated way. It covers everything from client design and video orders, cross-timezone *shooting* scheduling, and creative team assignments, to final output *review* and revision processes, and production reporting.
 
-> **Catatan Portofolio:** Repositori ini menampilkan kode sumber **Frontend (React + TypeScript)** sebagai bagian dari portofolio pengembangan perangkat lunak. Untuk menjaga keamanan infrastruktur dan kerahasiaan data perusahaan maupun klien, kode sumber **Backend (PHP Native, skema database MySQL, serta konfigurasi `.env`)** disimpan secara privat.
-
----
-
-## Fitur Utama
-
-### 1. Manajemen Order Grafis & Jadwal Shooting (`ProduksiView`)
-* **Order Grafis:** Mendukung kategori *Reguler* dan *Non-reguler* untuk produk *Feed Video*, *Reels*, *Feed Corousel*, dan *Desain Promo*.
-* **Pelacakan Status Real-Time:** Alur status terstruktur (`Order` → `Dikerjakan` → `Revisi` → `Belum upload` → `Selesai`) dengan pembaruan status otomatis saat PIC ditugaskan atau saat revisi diajukan.
-* **Integrasi Tautan Video Klien:** Penyimpanan dan validasi URL materi video mentah maupun hasil produksi dari layanan penyimpanan eksternal.
-* **Jadwal Shooting Lintas Zona Waktu:** Konversi otomatis jadwal waktu **WIB** ke **WITA**, dilengkapi fitur penanda selesai serta penjadwalan ulang (*reschedule*) apabila kegiatan ditunda.
-
-### 2. Kalender & Daftar Agenda (`CalendarView`)
-* **Tampilan Kalender Bulanan & List Agenda:** Visualisasi tenggat waktu (*deadline*) order dan jadwal *shooting* dalam grid bulanan maupun daftar kronologis.
-* **Filter & Detail Cepat:** Penyaringan berdasarkan tipe agenda (*Semua Agenda*, *Order Grafis*, *Jadwal Shooting*) serta modal detail informasi kegiatan.
-* **Responsif Mobile:** Tata letak grid kalender dan kartu agenda yang dioptimalkan untuk layar ponsel maupun desktop.
-
-### 3. Showcase & Alur Persetujuan Revisi (`ShowcaseView`)
-* **Galeri Hasil Produksi:** Publikasi hasil akhir desain grafis dan video lintas platform (*Google Drive*, *Canva*, *Capcut*, *YouTube*, *Instagram*, *TikTok*, *Facebook*).
-* **Siklus Revisi Terintegrasi:** Klien dapat mengirimkan catatan revisi langsung pada item *showcase* (yang otomatis mengubah status order menjadi *Revisi*), menyetujui hasil akhir (*Approve*), hingga konfirmasi unggahan final oleh Administrator.
-
-### 4. Laporan Produksi & Recycle Bin (`ReportView` & `RecycleView`)
-* **Laporan Siap Cetak:** Rekapitulasi data order dan jadwal *shooting* dengan dukungan tata letak cetak (`@media print`).
-* **Soft-Delete & Pemulihan Data:** Data order, jadwal *shooting*, dan *showcase* yang dihapus dipindahkan ke *Recycle Bin* terlebih dahulu sehingga Administrator dapat memulihkan (*restore*) atau menghapusnya secara permanen.
-
-### 5. Manajemen Pengguna & Keamanan Sesi
-* **Role-Based Access Control (RBAC):** Pemisahan hak akses antara **Administrator** (tim operasional/kreatif) dan **User Perusahaan** (klien).
-* **Kebijakan Siklus Password 6 Bulan:** Pemantauan masa berlaku password akun perusahaan dengan fitur perpanjangan siklus otomatis maupun *reset* langsung oleh Administrator.
-* **Proteksi Keamanan:**
-  * Otomatis *logout* setelah **15 menit** tanpa aktivitas (*idle timeout*) dengan sinkronisasi lintas tab dan mekanisme *session keep-alive ping* setiap 5 menit.
-  * Validasi token **CSRF** pada setiap permintaan mutasi data (`POST` / `DELETE`).
-  * Integrasi REST API dengan enkripsi **AES-256-GCM**, hashing **Bcrypt**, *rate limiting* percobaan login, serta pencatatan **Log Aktivitas** sistem.
+> **Portfolio Note:** This repository showcases the **Frontend (React + TypeScript)** source code as part of a software development portfolio. To protect infrastructure security and keep company and client data confidential, the **Backend (Native PHP, MySQL database schema, and `.env` configuration)** source code is kept private.
 
 ---
 
-## Arsitektur & Tech Stack
+## Key Features
 
-| Lapisan | Teknologi |
+### 1. Graphic Order & Shooting Schedule Management (`ProduksiView`)
+- **Graphic Orders:** Supports *Regular* and *Non-regular* categories for *Feed Video*, *Reels*, *Feed Carousel*, and *Promo Design* products.
+- **Real-Time Status Tracking:** Structured status workflow (`Order` → `Dikerjakan` → `Revisi` → `Belum upload` → `Selesai`) with automatic status updates when a PIC is assigned or when a revision is submitted.
+- **Client Video Link Integration:** Stores and validates URLs for raw video materials and production outputs from external storage services.
+- **Cross-Timezone Shooting Schedule:** Automatic time conversion from **WIB** to **WITA**, complete with a completion marker and *reschedule* feature if an activity is postponed.
+
+### 2. Calendar & Agenda List (`CalendarView`)
+- **Monthly Calendar & Agenda List View:** Visualizes order *deadlines* and *shooting* schedules in both a monthly grid and a chronological list.
+- **Quick Filters & Details:** Filtering by agenda type (*All Agendas*, *Graphic Orders*, *Shooting Schedules*) along with an activity detail modal.
+- **Mobile Responsive:** Calendar grid layout and agenda cards optimized for both mobile and desktop screens.
+
+### 3. Showcase & Revision Approval Workflow (`ShowcaseView`)
+- **Production Output Gallery:** Publishes final graphic design and video outputs across multiple platforms (*Google Drive*, *Canva*, *Capcut*, *YouTube*, *Instagram*, *TikTok*, *Facebook*).
+- **Integrated Revision Cycle:** Clients can submit revision notes directly on a *showcase* item (which automatically changes the order status to *Revisi*), *Approve* the final result, and allow the Administrator to confirm the final upload.
+
+### 4. Production Reports & Recycle Bin (`ReportView` & `RecycleView`)
+- **Print-Ready Reports:** Summary of order data and *shooting* schedules with print layout support (`@media print`).
+- **Soft-Delete & Data Recovery:** Deleted orders, *shooting* schedules, and *showcase* items are moved to the *Recycle Bin* first so Administrators can *restore* or permanently delete them.
+
+### 5. User Management & Session Security
+- **Role-Based Access Control (RBAC):** Separates access permissions between **Administrator** (operations/creative team) and **Company User** (clients).
+- **6-Month Password Cycle Policy:** Monitors company account password expiration with automatic cycle renewal or direct *reset* by the Administrator.
+- **Security Protection:**
+  - Automatic *logout* after **15 minutes** of inactivity (*idle timeout*) with cross-tab synchronization and a *session keep-alive ping* mechanism every 5 minutes.
+  - **CSRF** token validation on every data mutation request (`POST` / `DELETE`).
+  - REST API integration with **AES-256-GCM** encryption, **Bcrypt** hashing, login attempt *rate limiting*, and system **Activity Log** recording.
+
+---
+
+## Architecture & Tech Stack
+
+| Layer | Technology |
 | :--- | :--- |
 | **Frontend** | React 19, TypeScript, Vite |
 | **Styling & UI** | Bootstrap 5, Tailwind CSS, Lucide React Icons |
-| **Backend API** *(Privat)* | PHP 8+ (Strict Types, PDO), RESTful Action Router |
-| **Database** *(Privat)* | MySQL / MariaDB (`utf8mb4`) |
-| **Keamanan** *(Privat)* | PHP Session Hardening, CSRF Token, AES-256-GCM, Bcrypt |
+| **Backend API** *(Private)* | PHP 8+ (Strict Types, PDO), RESTful Action Router |
+| **Database** *(Private)* | MySQL / MariaDB (`utf8mb4`) |
+| **Security** *(Private)* | PHP Session Hardening, CSRF Token, AES-256-GCM, Bcrypt |
 
 ---
 
-## Struktur Direktori Frontend
+## Frontend Directory Structure
 
 ```text
 src/
-├── asset/                  # Aset visual antarmuka aplikasi
-├── components/             # Komponen halaman & modal UI
-│   ├── CalendarView.tsx    # Kalender bulanan & daftar agenda responsif
-│   ├── DataUserModal.tsx   # Manajemen akun Admin & User Perusahaan
-│   ├── HistoriModal.tsx    # Riwayat log aktivitas sistem
-│   ├── LoginView.tsx       # Halaman autentikasi pengguna
-│   ├── Navbar.tsx          # Navigasi utama responsif
-│   ├── ProduksiView.tsx    # Manajemen Order Grafis & Jadwal Shooting
-│   ├── ProfileModal.tsx    # Pengaturan profil & ganti password pengguna
-│   ├── RecycleView.tsx     # Pengelolaan data terhapus (Restore / Permanent Delete)
-│   ├── ReportView.tsx      # Laporan produksi & mode cetak
-│   └── ShowcaseView.tsx    # Galeri hasil akhir & alur revisi klien
+├── asset/                  # Application UI visual assets
+├── components/             # UI page & modal components
+│   ├── CalendarView.tsx    # Responsive monthly calendar & agenda list
+│   ├── DataUserModal.tsx   # Admin & Company User account management
+│   ├── HistoriModal.tsx    # System activity log history
+│   ├── LoginView.tsx       # User authentication page
+│   ├── Navbar.tsx          # Responsive main navigation
+│   ├── ProduksiView.tsx    # Graphic Order & Shooting Schedule management
+│   ├── ProfileModal.tsx    # User profile & password change settings
+│   ├── RecycleView.tsx     # Deleted data management (Restore / Permanent Delete)
+│   ├── ReportView.tsx      # Production reports & print mode
+│   └── ShowcaseView.tsx    # Final output gallery & client revision workflow
 ├── data/
-│   └── storage.ts          # Service layer komunikasi REST API, CSRF & manajemen sesi
+│   └── storage.ts          # REST API communication service layer, CSRF & session management
 ├── utils/
-│   └── helpers.ts          # Fungsi utilitas format tanggal & badge status
-├── App.tsx                 # Root komponen, state global & pemantau idle timeout
-├── index.css               # Kustomisasi gaya status, grid kalender & aturan cetak
-├── main.tsx                # Entry point aplikasi React
-└── types.ts                # Definisi tipe data TypeScript
+│   └── helpers.ts          # Date formatting & status badge utility functions
+├── App.tsx                 # Root component, global state & idle timeout monitor
+├── index.css               # Custom status styles, calendar grid & print rules
+├── main.tsx                # React application entry point
+└── types.ts                # TypeScript data type definitions
+```
+
+> **Copyright © 2026 Siti Munawaroh Yusminnu Zahrah (`@munazahrah`). All Rights Reserved.**  
+> *This codebase, UI architecture, and system workflow were originally designed and developed by Siti Munawaroh Yusminnu Zahrah. Published strictly as an intellectual property watermark and software engineering portfolio showcase. Unauthorized copying, redistribution, or commercial use without explicit written permission from the author is prohibited.*
