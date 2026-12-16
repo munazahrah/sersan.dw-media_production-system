@@ -1,7 +1,7 @@
 ## Developer & Copyright Ownership
 
 - **Author & Developer:** Siti Munawaroh Yusminnu Zahrah (`@munazahrah`)
-- **Role:** Full-Stack Web & Mobile Developer
+- **Role:** Full-Stack Web Developer
 - **GitHub:** [github.com/munazahrah](https://github.com/munazahrah)
 
 ---
